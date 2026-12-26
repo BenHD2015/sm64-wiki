@@ -1,300 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SM64 Wiki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM64 Wiki – Das Super Mario 64 Archiv</title>
 <style>
 :root {
-  --bg: #090e1b;
-  --panel: #111a2d;
-  --panel2: #17243b;
-  --blue: #318bff;
-  --red: #ff454f;
-  --text: #f2f5ff;
-  --muted: #9aa9c2;
+ --bg:#080e1b; --panel:#111d31; --panel2:#172842;
+ --blue:#348cff; --red:#ff4656; --text:#f2f5fc;
+ --muted:#a3b2ca; --border:#263b5c;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-header {
-  background: #101a2d;
-  border-bottom: 1px solid #263753;
-  padding: 18px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-.logo span { color: var(--red); }
-nav { display: flex; gap: 20px; flex-wrap: wrap; }
-nav a {
-  color: #c4d2e9;
-  text-decoration: none;
-  font-weight: bold;
-}
-nav a:hover { color: var(--blue); }
-.hero {
-  padding: 65px 20px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, #203e70 0%, #111a2d 50%, #090e1b 100%);
-}
-.hero h1 {
-  font-size: clamp(35px, 6vw, 65px);
-  margin: 0 0 15px;
-}
-.hero h1 span { color: var(--red); }
-.hero p { color: #c0cde1; font-size: 18px; }
-.search {
-  margin: 30px auto 0;
-  max-width: 600px;
-  display: flex;
-  gap: 10px;
-}
-.search input {
-  flex: 1;
-  min-width: 0;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #405578;
-  background: #0c1527;
-  color: white;
-  font-size: 16px;
-}
-.search button {
-  background: var(--blue);
-  color: white;
-  border: 0;
-  padding: 0 22px;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-main { max-width: 1150px; margin: auto; padding: 35px 20px; }
-.section-title {
-  font-size: 25px;
-  margin-bottom: 20px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-.card {
-  display: block;
-  background: var(--panel);
-  border: 1px solid #273a59;
-  padding: 22px;
-  border-radius: 14px;
-  text-decoration: none;
-  color: white;
-  transition: .2s;
-}
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--blue);
-  background: var(--panel2);
-}
-.card .emoji { font-size: 35px; }
-.card h3 { margin: 12px 0 8px; }
-.card p { color: var(--muted); line-height: 1.5; margin: 0; }
-.article {
-  margin-top: 40px;
-  padding: 25px;
-  background: var(--panel);
-  border: 1px solid #273a59;
-  border-radius: 14px;
-  line-height: 1.7;
-}
-.article h2 { color: #70adff; }
-.article a { color: #70adff; }
-#results { margin-top: 25px; }
-#results:empty { display: none; }
-footer {
-  margin-top: 50px;
-  padding: 30px;
-  text-align: center;
-  background: #101a2d;
-  color: var(--muted);
-  border-top: 1px solid #263753;
-}
-@media(max-width:600px) {
-  header { justify-content: center; }
-  nav { justify-content: center; }
-  .search button { padding: 0 13px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#101b30;border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.logo span{color:var(--red)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#d2dced;text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--blue)}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,#234b82,#111b30 55%,#080e1b)}
+.hero h1{font-size:clamp(35px,6vw,65px);margin:0}
+.hero h1 span{color:var(--red)}
+.hero p{color:#c2d0e5;font-size:17px}
+.search{display:flex;max-width:650px;margin:28px auto 0;gap:9px}
+.search input{flex:1;min-width:0;background:#091426;color:white;border:1px solid #405879;border-radius:9px;padding:15px;font-size:16px}
+.search button,.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:13px 20px;font-weight:bold;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:35px 20px}
+h2{font-size:25px}
+.muted{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:21px;color:white;text-decoration:none;display:block;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--blue);background:var(--panel2)}
+.emoji{font-size:32px}
+.card h3{margin:12px 0 7px}
+.card p{color:var(--muted);line-height:1.5;margin:0;font-size:14px}
+.section{margin:35px 0}
+#results{margin-top:20px}
+.article{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:25px;line-height:1.7}
+.article h1{font-size:34px;margin-top:0}
+.article h2{color:#70adff;border-bottom:1px solid var(--border);padding-bottom:8px;margin-top:28px}
+.article a{color:#75b5ff}
+.tag{display:inline-block;background:#203d62;color:#9bcaff;border-radius:20px;padding:5px 11px;font-size:12px;margin:3px}
+.info{background:#0b172a;border:1px solid var(--border);border-radius:10px;padding:17px;margin:18px 0}
+.info strong{color:#82b8ff}
+.back{background:var(--panel2);border:1px solid var(--border);padding:10px 15px;border-radius:8px;color:white;cursor:pointer;margin-bottom:18px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{background:#101b30;border-top:1px solid var(--border);padding:30px;text-align:center;color:var(--muted);margin-top:50px}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:45px 15px}.search button{padding:12px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">SM64 <span>WIKI</span></div>
-  <nav>
-    <a href="#">Startseite</a>
-    <a href="#welten">Welten</a>
-    <a href="#charaktere">Charaktere</a>
-    <a href="#modding">Modding</a>
-  </nav>
+ <div class="logo" onclick="home()">SM64 <span>WIKI</span></div>
+ <nav>
+  <a href="#start">Startseite</a>
+  <a href="#welten">Welten</a>
+  <a href="#gegner">Gegner</a>
+  <a href="#charaktere">Charaktere</a>
+  <a href="#sterne">Sterne</a>
+  <a href="#modding">Modding</a>
+ </nav>
 </header>
 
 <section class="hero">
-  <h1>SUPER MARIO <span>64</span></h1>
-  <p>Deine Wissensdatenbank rund um Super Mario 64!</p>
-  <div class="search">
-    <input id="searchInput" type="text"
-      placeholder="Wiki durchsuchen..."
-      oninput="searchWiki()">
-    <button onclick="searchWiki()">Suchen</button>
-  </div>
+ <h1>SUPER MARIO <span>64</span></h1>
+ <p>Das große Wissensarchiv rund um Super Mario 64.</p>
+ <div class="search">
+  <input id="search" placeholder="Artikel suchen ... z.B. Goomba" oninput="searchWiki()">
+  <button onclick="searchWiki()">Suchen</button>
+ </div>
 </section>
 
-<main>
-
-<section id="results"></section>
-
-<h2 class="section-title">🎮 Wiki-Kategorien</h2>
-
-<div class="grid">
-  <a class="card" href="#welten">
-    <div class="emoji">🌍</div>
-    <h3>Welten</h3>
-    <p>Entdecke die verschiedenen Level und Gebiete.</p>
-  </a>
-
-  <a class="card" href="#charaktere">
-    <div class="emoji">🍄</div>
-    <h3>Charaktere</h3>
-    <p>Alle wichtigen Figuren aus Super Mario 64.</p>
-  </a>
-
-  <a class="card" href="#sterne">
-    <div class="emoji">⭐</div>
-    <h3>Power-Sterne</h3>
-    <p>Informationen über die Sterne im Spiel.</p>
-  </a>
-
-  <a class="card" href="#gegner">
-    <div class="emoji">👾</div>
-    <h3>Gegner & Bosse</h3>
-    <p>Die Gegner und Bosskämpfe.</p>
-  </a>
-
-  <a class="card" href="#glitches">
-    <div class="emoji">⚡</div>
-    <h3>Glitches</h3>
-    <p>Bekannte Fehler und Tricks im Spiel.</p>
-  </a>
-
-  <a class="card" href="#modding">
-    <div class="emoji">🛠️</div>
-    <h3>Modding & Hacks</h3>
-    <p>Mods, eigene Level und Modding-Wissen.</p>
-  </a>
-</div>
-
-<section class="article" id="welten">
-  <h2>🌍 Welten</h2>
-  <p>In Super Mario 64 gibt es viele verschiedene Welten, die Mario erkunden kann.</p>
-  <ul>
-    <li>Bob-omb Battlefield</li>
-    <li>Whomp's Fortress</li>
-    <li>Jolly Roger Bay</li>
-    <li>Cool, Cool Mountain</li>
-    <li>Big Boo's Haunt</li>
-  </ul>
-</section>
-
-<section class="article" id="charaktere">
-  <h2>🍄 Charaktere</h2>
-  <p>Hier sammeln wir Informationen über die Charaktere aus Super Mario 64.</p>
-  <ul>
-    <li>Mario</li>
-    <li>Yoshi</li>
-    <li>Bowser</li>
-    <li>Prinzessin Peach</li>
-    <li>Luigi (in bestimmten Mods und Versionen)</li>
-  </ul>
-</section>
-
-<section class="article" id="sterne">
-  <h2>⭐ Power-Sterne</h2>
-  <p>Power-Sterne sind wichtige Sammelobjekte. Im Originalspiel gibt es insgesamt 120 Sterne.</p>
-</section>
-
-<section class="article" id="gegner">
-  <h2>👾 Gegner & Bosse</h2>
-  <p>Hier kommen Informationen über Gegner, Bosse und ihre Spielmechaniken hin.</p>
-</section>
-
-<section class="article" id="glitches">
-  <h2>⚡ Glitches</h2>
-  <p>Eine Sammlung bekannter Glitches, Speedrun-Techniken und Besonderheiten.</p>
-</section>
-
-<section class="article" id="modding">
-  <h2>🛠️ Modding & Hacks</h2>
-  <p>Hier dokumentieren wir SM64-Mods, eigene Level, Quellcode und Modding-Projekte.</p>
-</section>
-
-</main>
+<main id="content"></main>
 
 <footer>
-  <strong>SM64 Wiki</strong>
-  <p>Ein Fanprojekt von BenDev.</p>
-  <p>Nicht offiziell mit Nintendo verbunden.</p>
+ <strong>SM64 WIKI</strong>
+ <p>Ein unabhängiges Fanprojekt. Nicht offiziell mit Nintendo verbunden.</p>
+ <p>SM64 Wiki – Version 2.0</p>
 </footer>
 
 <script>
 const articles = [
-  {name:"Welten", id:"welten", desc:"Level und Gebiete"},
-  {name:"Charaktere", id:"charaktere", desc:"Mario, Yoshi, Bowser und mehr"},
-  {name:"Power-Sterne", id:"sterne", desc:"Alle Informationen zu Sternen"},
-  {name:"Gegner und Bosse", id:"gegner", desc:"Gegner und Bosskämpfe"},
-  {name:"Glitches", id:"glitches", desc:"Glitches und Speedrun-Techniken"},
-  {name:"Modding und Hacks", id:"modding", desc:"Mods und eigene Level"}
+ {id:"bob-omb-battlefield",name:"Bob-omb Battlefield",cat:"Welten",icon:"🌍",desc:"Die erste Hauptwelt von Super Mario 64.",body:"Bob-omb Battlefield ist Kurs 1 und eine der ersten Welten, die Mario besuchen kann.",facts:"Kurs 1 | Thema: Wiese und Berge",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"whomps-fortress",name:"Whomp's Fortress",cat:"Welten",icon:"🏰",desc:"Eine Festung mit beweglichen Plattformen.",body:"Whomp's Fortress ist Kurs 2. Mario muss die Festung erklimmen und sich ihren Bewohnern stellen.",facts:"Kurs 2 | Thema: Festung",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"jolly-roger-bay",name:"Jolly Roger Bay",cat:"Welten",icon:"🌊",desc:"Eine Wasserwelt mit einem versunkenen Schiff.",body:"Jolly Roger Bay ist Kurs 3. Ein großer Teil der Welt befindet sich unter Wasser.",facts:"Kurs 3 | Thema: Wasser",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"cool-cool-mountain",name:"Cool, Cool Mountain",cat:"Welten",icon:"❄️",desc:"Eine verschneite Bergwelt.",body:"Cool, Cool Mountain ist Kurs 4. Mario erkundet einen verschneiten Berg mit Rutschen und Höhlen.",facts:"Kurs 4 | Thema: Schnee",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"big-boos-haunt",name:"Big Boo's Haunt",cat:"Welten",icon:"👻",desc:"Ein Spukhaus voller Geister.",body:"Big Boo's Haunt ist Kurs 5. Das Spukhaus ist voller Geister und versteckter Räume.",facts:"Kurs 5 | Thema: Geisterhaus",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"hazy-maze-cave",name:"Hazy Maze Cave",cat:"Welten",icon:"⛏️",desc:"Ein weitläufiges Höhlensystem.",body:"Hazy Maze Cave ist Kurs 6. Die Höhle besitzt unterirdische Wege und einen giftigen Nebelbereich.",facts:"Kurs 6 | Thema: Höhle",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"lethal-lava-land",name:"Lethal Lava Land",cat:"Welten",icon:"🌋",desc:"Eine gefährliche Welt voller Lava.",body:"Lethal Lava Land ist Kurs 7. Mario muss Plattformen über Lava überwinden.",facts:"Kurs 7 | Thema: Lava",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"shifting-sand-land",name:"Shifting Sand Land",cat:"Welten",icon:"🏜️",desc:"Eine Wüstenwelt mit Pyramide.",body:"Shifting Sand Land ist Kurs 8. Die Wüste enthält eine große Pyramide und Treibsand.",facts:"Kurs 8 | Thema: Wüste",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"dire-dire-docks",name:"Dire, Dire Docks",cat:"Welten",icon:"🚢",desc:"Ein Unterwasserhafen.",body:"Dire, Dire Docks ist Kurs 9. Mario erkundet eine Wasserwelt mit einem U-Boot.",facts:"Kurs 9 | Thema: Wasser",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"snowmans-land",name:"Snowman's Land",cat:"Welten",icon:"⛄",desc:"Eine eisige Schneelandschaft.",body:"Snowman's Land ist Kurs 10. Die Welt enthält Schnee, Eis und einen großen Schneemann.",facts:"Kurs 10 | Thema: Eis",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"wet-dry-world",name:"Wet-Dry World",cat:"Welten",icon:"💧",desc:"Eine Welt mit veränderlichem Wasserstand.",body:"Wet-Dry World ist Kurs 11. Durch unterschiedliche Höhen beim Betreten verändert sich der Wasserstand.",facts:"Kurs 11 | Thema: Wasser und Stadt",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"tall-tall-mountain",name:"Tall, Tall Mountain",cat:"Welten",icon:"⛰️",desc:"Ein hoher Berg mit vielen Wegen.",body:"Tall, Tall Mountain ist Kurs 12. Mario muss einen großen Berg erklimmen.",facts:"Kurs 12 | Thema: Berg",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"tiny-huge-island",name:"Tiny-Huge Island",cat:"Welten",icon:"🏝️",desc:"Eine Insel mit zwei unterschiedlichen Größen.",body:"Tiny-Huge Island ist Kurs 13. Mario kann zwischen einer großen und einer kleinen Version der Insel wechseln.",facts:"Kurs 13 | Thema: Insel",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"tick-tock-clock",name:"Tick Tock Clock",cat:"Welten",icon:"🕒",desc:"Eine Welt in einer riesigen Uhr.",body:"Tick Tock Clock ist Kurs 14. Die Bewegung der Uhrzeiger beeinflusst die Mechanismen der Welt.",facts:"Kurs 14 | Thema: Uhrwerk",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"rainbow-ride",name:"Rainbow Ride",cat:"Welten",icon:"🌈",desc:"Eine Welt mit fliegenden Plattformen.",body:"Rainbow Ride ist Kurs 15. Mario bewegt sich über schwebende Plattformen und fliegende Teppiche.",facts:"Kurs 15 | Thema: Himmel",sections:["Die Welt","Power-Sterne","Gegner","Besonderheiten"]},
+ {id:"mario",name:"Mario",cat:"Charaktere",icon:"🍄",desc:"Der Hauptcharakter und spielbare Held.",body:"Mario ist der Held von Super Mario 64. Er erkundet das Schloss und sammelt Power-Sterne.",facts:"Rolle: Hauptcharakter",sections:["Beschreibung","Fähigkeiten","Aufgabe im Spiel"]},
+ {id:"peach",name:"Prinzessin Peach",cat:"Charaktere",icon:"👑",desc:"Die Prinzessin des Pilzkönigreichs.",body:"Prinzessin Peach lädt Mario in ihr Schloss ein. Bowser hält sie im Schloss gefangen.",facts:"Rolle: Prinzessin",sections:["Beschreibung","Aufgabe im Spiel"]},
+ {id:"bowser",name:"Bowser",cat:"Bosse",icon:"🐢",desc:"Der Hauptgegner von Super Mario 64.",body:"Bowser ist der Hauptgegner des Spiels. Mario muss ihn in mehreren Bosskämpfen besiegen.",facts:"Rolle: Hauptgegner",sections:["Beschreibung","Bosskämpfe","Belohnungen"]},
+ {id:"yoshi",name:"Yoshi",cat:"Charaktere",icon:"🦖",desc:"Ein grüner Dinosaurier auf dem Schlossdach.",body:"Yoshi kann nach dem Sammeln aller 120 Sterne auf dem Schlossdach gefunden werden.",facts:"Rolle: Bonuscharakter",sections:["Fundort","Besonderheiten"]},
+ {id:"goomba",name:"Goomba",cat:"Gegner",icon:"🍄",desc:"Ein häufiger Gegner im Pilzkönigreich.",body:"Goombas sind kleine pilzähnliche Gegner. Mario kann sie durch einen Sprung besiegen.",facts:"Typ: Gegner | Vorkommen: mehrere Welten",sections:["Aussehen","Verhalten","Vorkommen","Besiegen"]},
+ {id:"bob-omb",name:"Bob-omb",cat:"Gegner",icon:"💣",desc:"Ein kleiner Gegner in Form einer Bombe.",body:"Bob-ombs bewegen sich auf Mario zu. Es gibt auch freundliche Bob-ombs, die Mario helfen können.",facts:"Typ: Gegner und NPC",sections:["Aussehen","Verhalten","Vorkommen"]},
+ {id:"koopa",name:"Koopa Troopa",cat:"Gegner",icon:"🐢",desc:"Eine Schildkröte, die Mario herausfordern kann.",body:"Koopa Troopas sind Schildkröten. In Super Mario 64 gibt es unter anderem ein Wettrennen gegen Koopa the Quick.",facts:"Typ: Gegner / Renngegner",sections:["Aussehen","Verhalten","Vorkommen"]},
+ {id:"boo",name:"Boo",cat:"Gegner",icon:"👻",desc:"Ein Geist, der Mario verfolgt.",body:"Boos sind Geister. Sie werden oft unsichtbar, wenn Mario sie direkt anschaut.",facts:"Typ: Geistgegner",sections:["Aussehen","Verhalten","Vorkommen"]},
+ {id:"whomp",name:"Whomp",cat:"Gegner",icon:"🪨",desc:"Ein großer Gegner aus Stein.",body:"Whomps versuchen, Mario mit ihrem Körper zu treffen. Ihre Rückseite ist ihre Schwachstelle.",facts:"Typ: Gegner",sections:["Aussehen","Verhalten","Vorkommen"]},
+ {id:"power-star",name:"Power-Stern",cat:"Sterne",icon:"⭐",desc:"Das wichtigste Sammelobjekt des Spiels.",body:"Power-Sterne werden durch Aufgaben in den Welten und im Schloss gesammelt. Insgesamt gibt es 120 im Originalspiel.",facts:"Gesamtzahl: 120",sections:["Fundorte","Aufgaben","Bedeutung"]},
+ {id:"red-coin",name:"Rote Münzen",cat:"Items",icon:"🔴",desc:"Sammelobjekte in vielen Leveln.",body:"In vielen Kursen gibt es acht rote Münzen. Wenn Mario alle acht einsammelt, erscheint ein Power-Stern.",facts:"Anzahl pro entsprechender Aufgabe: 8",sections:["Fundorte","Bedeutung"]},
+ {id:"wing-cap",name:"Flügelkappe",cat:"Items",icon:"🧢",desc:"Ermöglicht Mario das Fliegen.",body:"Mit der Flügelkappe kann Mario durch die Luft fliegen. Sie ist eine der drei besonderen Kappen.",facts:"Typ: Power-Up",sections:["Fähigkeit","Fundort","Dauer"]},
+ {id:"metal-cap",name:"Metallkappe",cat:"Items",icon:"⚙️",desc:"Verwandelt Mario in Metall-Mario.",body:"Die Metallkappe macht Mario schwer und ermöglicht ihm, unter Wasser zu laufen.",facts:"Typ: Power-Up",sections:["Fähigkeit","Fundort","Dauer"]},
+ {id:"vanish-cap",name:"Unsichtbarkeitskappe",cat:"Items",icon:"👻",desc:"Macht Mario zeitweise unsichtbar.",body:"Mit der Unsichtbarkeitskappe kann Mario durch bestimmte Gitter und Wände gelangen.",facts:"Typ: Power-Up",sections:["Fähigkeit","Fundort","Dauer"]},
+ {id:"mods",name:"SM64 Mods",cat:"Modding",icon:"🛠️",desc:"Fan-Projekte und Erweiterungen.",body:"Die Modding-Szene erweitert Super Mario 64 mit neuen Leveln, Figuren, Funktionen und Spielmodi.",facts:"Kategorie: Fan-Modifikationen",sections:["PC-Portierungen","Custom Levels","Modding-Werkzeuge"]}
 ];
 
-function searchWiki() {
-  const query = document.getElementById("searchInput").value
-    .toLowerCase().trim();
-  const results = document.getElementById("results");
-
-  if (!query) {
-    results.innerHTML = "";
-    return;
-  }
-
-  const matches = articles.filter(article =>
-    (article.name + " " + article.desc).toLowerCase().includes(query)
-  );
-
-  results.innerHTML = "<h2 class='section-title'>Suchergebnisse</h2>";
-
-  if (matches.length === 0) {
-    results.innerHTML += "<p>Keine passenden Artikel gefunden.</p>";
-    return;
-  }
-
-  matches.forEach(article => {
-    results.innerHTML += `
-      <a class="card" href="#${article.id}">
-        <h3>${article.name}</h3>
-        <p>${article.desc}</p>
-      </a>`;
-  });
+function home(){
+ location.hash="start";
 }
+function articlePage(a){
+ return `<button class="back" onclick="home()">← Zurück zur Startseite</button>
+ <article class="article">
+ <span class="tag">${a.cat}</span>
+ <h1>${a.icon} ${a.name}</h1>
+ <p class="muted">${a.desc}</p>
+ <div class="info"><strong>Informationen</strong><br>${a.facts}</div>
+ <h2>Beschreibung</h2><p>${a.body}</p>
+ ${a.sections.map(s=>`<h2>${s}</h2><p class="muted">Weitere Informationen zu ${s.toLowerCase()} werden in diesem Artikel ergänzt.</p>`).join("")}
+ <p class="muted">SM64 Wiki – Artikel: ${a.name}</p>
+ </article>`;
+}
+function card(a){
+ return `<a class="card" href="#artikel/${a.id}">
+ <div class="emoji">${a.icon}</div><h3>${a.name}</h3><p>${a.desc}</p>
+ <span class="tag">${a.cat}</span></a>`;
+}
+function category(name,icon,desc){
+ const list=articles.filter(a=>a.cat===name);
+ return `<section class="section" id="${name.toLowerCase()}">
+ <h2>${icon} ${name}</h2><p class="muted">${desc}</p>
+ <div class="grid">${list.map(card).join("")}</div></section>`;
+}
+function render(){
+ const hash=decodeURIComponent(location.hash.slice(1)||"start");
+ const content=document.getElementById("content");
+ if(hash.startsWith("artikel/")){
+  const id=hash.slice(8);
+  const a=articles.find(x=>x.id===id);
+  content.innerHTML=a?articlePage(a):"<div class='empty'>Artikel nicht gefunden.</div>";
+  return;
+ }
+ if(hash!=="start" && hash!==""){
+  const map={welten:"Welten",gegner:"Gegner",charaktere:"Charaktere",sterne:"Sterne",modding:"Modding"};
+  if(map[hash]){
+   const list=articles.filter(a=>a.cat===map[hash]);
+   content.innerHTML=`<button class="back" onclick="home()">← Startseite</button><h2>${map[hash]}</h2><div class="grid">${list.map(card).join("")}</div>`;
+   return;
+  }
+ }
+ content.innerHTML=`
+ <h2>Willkommen in der SM64 Wiki!</h2>
+ <p class="muted">Die große Wissenssammlung zum gesamten Super Mario 64-Spiel. Entdecke Welten, Gegner, Charaktere, Sterne und vieles mehr.</p>
+ <div class="grid">
+ <div class="card"><div class="emoji">🌍</div><h3>${articles.filter(a=>a.cat==="Welten").length} Welten-Artikel</h3><p>Die 15 Hauptkurse.</p></div>
+ <div class="card"><div class="emoji">👾</div><h3>${articles.filter(a=>a.cat==="Gegner").length} Gegner-Artikel</h3><p>Gegner und ihre Eigenschaften.</p></div>
+ <div class="card"><div class="emoji">📚</div><h3>${articles.length} Artikel</h3><p>Das Wiki wächst ständig.</p></div>
+ </div>
+ ${category("Welten","🌍","Alle 15 Hauptkurse des Spiels.")}
+ ${category("Gegner","👾","Gegner und Kreaturen aus dem Spiel.")}
+ ${category("Charaktere","🍄","Die Figuren des Pilzkönigreichs.")}
+ ${category("Bosse","🐢","Wichtige Bosskämpfe.")}
+ ${category("Sterne","⭐","Power-Sterne und Sammelobjekte.")}
+ ${category("Items","🎒","Kappen und andere Gegenstände.")}
+ ${category("Modding","🛠️","Mods und Fan-Erweiterungen.")}`;
+}
+function searchWiki(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const content=document.getElementById("content");
+ if(!q){render();return;}
+ const matches=articles.filter(a=>(a.name+" "+a.cat+" "+a.desc+" "+a.body).toLowerCase().includes(q));
+ content.innerHTML=`<h2>🔎 Suchergebnisse</h2><p class="muted">${matches.length} Artikel gefunden.</p>${matches.length?`<div class="grid">${matches.map(card).join("")}</div>`:"<div class='empty'>Keine Artikel gefunden. Versuche einen anderen Suchbegriff.</div>"}`;
+}
+window.addEventListener("hashchange",render);
+render();
 </script>
-
 </body>
 </html>
