@@ -1,1 +1,301 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM64 Wiki</title>
+<style>
+:root {
+  --bg: #090e1b;
+  --panel: #111a2d;
+  --panel2: #17243b;
+  --blue: #318bff;
+  --red: #ff454f;
+  --text: #f2f5ff;
+  --muted: #9aa9c2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #101a2d;
+  border-bottom: 1px solid #263753;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--red); }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a {
+  color: #c4d2e9;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover { color: var(--blue); }
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #203e70 0%, #111a2d 50%, #090e1b 100%);
+}
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  margin: 0 0 15px;
+}
+.hero h1 span { color: var(--red); }
+.hero p { color: #c0cde1; font-size: 18px; }
+.search {
+  margin: 30px auto 0;
+  max-width: 600px;
+  display: flex;
+  gap: 10px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #405578;
+  background: #0c1527;
+  color: white;
+  font-size: 16px;
+}
+.search button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+main { max-width: 1150px; margin: auto; padding: 35px 20px; }
+.section-title {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid #273a59;
+  padding: 22px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: white;
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue);
+  background: var(--panel2);
+}
+.card .emoji { font-size: 35px; }
+.card h3 { margin: 12px 0 8px; }
+.card p { color: var(--muted); line-height: 1.5; margin: 0; }
+.article {
+  margin-top: 40px;
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid #273a59;
+  border-radius: 14px;
+  line-height: 1.7;
+}
+.article h2 { color: #70adff; }
+.article a { color: #70adff; }
+#results { margin-top: 25px; }
+#results:empty { display: none; }
+footer {
+  margin-top: 50px;
+  padding: 30px;
+  text-align: center;
+  background: #101a2d;
+  color: var(--muted);
+  border-top: 1px solid #263753;
+}
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; }
+  .search button { padding: 0 13px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SM64 <span>WIKI</span></div>
+  <nav>
+    <a href="#">Startseite</a>
+    <a href="#welten">Welten</a>
+    <a href="#charaktere">Charaktere</a>
+    <a href="#modding">Modding</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>SUPER MARIO <span>64</span></h1>
+  <p>Deine Wissensdatenbank rund um Super Mario 64!</p>
+  <div class="search">
+    <input id="searchInput" type="text"
+      placeholder="Wiki durchsuchen..."
+      oninput="searchWiki()">
+    <button onclick="searchWiki()">Suchen</button>
+  </div>
+</section>
+
+<main>
+
+<section id="results"></section>
+
+<h2 class="section-title">🎮 Wiki-Kategorien</h2>
+
+<div class="grid">
+  <a class="card" href="#welten">
+    <div class="emoji">🌍</div>
+    <h3>Welten</h3>
+    <p>Entdecke die verschiedenen Level und Gebiete.</p>
+  </a>
+
+  <a class="card" href="#charaktere">
+    <div class="emoji">🍄</div>
+    <h3>Charaktere</h3>
+    <p>Alle wichtigen Figuren aus Super Mario 64.</p>
+  </a>
+
+  <a class="card" href="#sterne">
+    <div class="emoji">⭐</div>
+    <h3>Power-Sterne</h3>
+    <p>Informationen über die Sterne im Spiel.</p>
+  </a>
+
+  <a class="card" href="#gegner">
+    <div class="emoji">👾</div>
+    <h3>Gegner & Bosse</h3>
+    <p>Die Gegner und Bosskämpfe.</p>
+  </a>
+
+  <a class="card" href="#glitches">
+    <div class="emoji">⚡</div>
+    <h3>Glitches</h3>
+    <p>Bekannte Fehler und Tricks im Spiel.</p>
+  </a>
+
+  <a class="card" href="#modding">
+    <div class="emoji">🛠️</div>
+    <h3>Modding & Hacks</h3>
+    <p>Mods, eigene Level und Modding-Wissen.</p>
+  </a>
+</div>
+
+<section class="article" id="welten">
+  <h2>🌍 Welten</h2>
+  <p>In Super Mario 64 gibt es viele verschiedene Welten, die Mario erkunden kann.</p>
+  <ul>
+    <li>Bob-omb Battlefield</li>
+    <li>Whomp's Fortress</li>
+    <li>Jolly Roger Bay</li>
+    <li>Cool, Cool Mountain</li>
+    <li>Big Boo's Haunt</li>
+  </ul>
+</section>
+
+<section class="article" id="charaktere">
+  <h2>🍄 Charaktere</h2>
+  <p>Hier sammeln wir Informationen über die Charaktere aus Super Mario 64.</p>
+  <ul>
+    <li>Mario</li>
+    <li>Yoshi</li>
+    <li>Bowser</li>
+    <li>Prinzessin Peach</li>
+    <li>Luigi (in bestimmten Mods und Versionen)</li>
+  </ul>
+</section>
+
+<section class="article" id="sterne">
+  <h2>⭐ Power-Sterne</h2>
+  <p>Power-Sterne sind wichtige Sammelobjekte. Im Originalspiel gibt es insgesamt 120 Sterne.</p>
+</section>
+
+<section class="article" id="gegner">
+  <h2>👾 Gegner & Bosse</h2>
+  <p>Hier kommen Informationen über Gegner, Bosse und ihre Spielmechaniken hin.</p>
+</section>
+
+<section class="article" id="glitches">
+  <h2>⚡ Glitches</h2>
+  <p>Eine Sammlung bekannter Glitches, Speedrun-Techniken und Besonderheiten.</p>
+</section>
+
+<section class="article" id="modding">
+  <h2>🛠️ Modding & Hacks</h2>
+  <p>Hier dokumentieren wir SM64-Mods, eigene Level, Quellcode und Modding-Projekte.</p>
+</section>
+
+</main>
+
+<footer>
+  <strong>SM64 Wiki</strong>
+  <p>Ein Fanprojekt von BenDev.</p>
+  <p>Nicht offiziell mit Nintendo verbunden.</p>
+</footer>
+
+<script>
+const articles = [
+  {name:"Welten", id:"welten", desc:"Level und Gebiete"},
+  {name:"Charaktere", id:"charaktere", desc:"Mario, Yoshi, Bowser und mehr"},
+  {name:"Power-Sterne", id:"sterne", desc:"Alle Informationen zu Sternen"},
+  {name:"Gegner und Bosse", id:"gegner", desc:"Gegner und Bosskämpfe"},
+  {name:"Glitches", id:"glitches", desc:"Glitches und Speedrun-Techniken"},
+  {name:"Modding und Hacks", id:"modding", desc:"Mods und eigene Level"}
+];
+
+function searchWiki() {
+  const query = document.getElementById("searchInput").value
+    .toLowerCase().trim();
+  const results = document.getElementById("results");
+
+  if (!query) {
+    results.innerHTML = "";
+    return;
+  }
+
+  const matches = articles.filter(article =>
+    (article.name + " " + article.desc).toLowerCase().includes(query)
+  );
+
+  results.innerHTML = "<h2 class='section-title'>Suchergebnisse</h2>";
+
+  if (matches.length === 0) {
+    results.innerHTML += "<p>Keine passenden Artikel gefunden.</p>";
+    return;
+  }
+
+  matches.forEach(article => {
+    results.innerHTML += `
+      <a class="card" href="#${article.id}">
+        <h3>${article.name}</h3>
+        <p>${article.desc}</p>
+      </a>`;
+  });
+}
+</script>
+
+</body>
+</html>
