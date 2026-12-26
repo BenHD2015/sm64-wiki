@@ -1,59 +1,209 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SM64 Wiki – Das große Archiv</title>
+
 <style>
 :root{--bg:#070d19;--panel:#111c30;--panel2:#172842;--line:#29415f;--blue:#48a0ff;--red:#ff5264;--text:#f2f6ff;--muted:#a9bad2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193b67 0,#070d19 55%);color:var(--text);font:16px/1.65 Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193b67 0,#070d19 55%);color:var(--text);font:16px/1.65 Arial,sans-serif}
 header{position:sticky;top:0;z-index:5;background:#0b1425ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px max(4%,calc((100% - 1250px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;cursor:pointer;letter-spacing:1px}.logo b{color:var(--red)}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#d8e6fa;text-decoration:none;font-size:14px;font-weight:bold}nav a:hover{color:var(--blue)}
-.hero{text-align:center;padding:65px 18px 48px;background:linear-gradient(130deg,#142c4caa,#111c30aa)}.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;margin:0;font-weight:1000}.hero h1 span{color:var(--red)}.hero p{color:#c4d5ed;font-size:18px}
-.search{display:flex;max-width:720px;margin:26px auto 0;gap:9px}.search input{flex:1;min-width:0;background:#071224;border:1px solid #456486;border-radius:10px;padding:15px;color:white;font-size:16px}.search button,.btn{background:var(--blue);border:0;border-radius:9px;padding:13px 18px;color:white;font-weight:bold;cursor:pointer}
-main{max-width:1250px;margin:auto;padding:28px 20px}.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.stat,.card,.article,.panel{background:linear-gradient(145deg,var(--panel),#0d1729);border:1px solid var(--line);border-radius:14px}.stat{padding:18px}.stat strong{font-size:28px;color:var(--blue);display:block}.stat span{color:var(--muted);font-size:13px}.section{margin:38px 0}.section h2{font-size:26px}.muted{color:var(--muted)}.card{padding:19px;color:white;text-decoration:none;display:block;transition:.18s}.card:hover{transform:translateY(-3px);border-color:var(--blue);background:var(--panel2)}.emoji{font-size:30px}.card h3{margin:8px 0 4px}.card p{color:var(--muted);font-size:14px;margin:0}.tag{display:inline-block;background:#203d62;color:#a8d1ff;border-radius:20px;padding:3px 10px;font-size:12px;margin:8px 4px 0 0}
-.article{padding:clamp(18px,4vw,36px);line-height:1.75}.article h1{font-size:clamp(29px,5vw,42px);line-height:1.15;margin:12px 0}.article h2{color:#83bdff;border-bottom:1px solid var(--line);padding-bottom:7px;margin-top:30px}.article h3{color:#dbeaff}.article li{margin:7px 0}.info{background:#091629;border:1px solid var(--line);padding:16px;border-radius:10px;margin:18px 0}.info b{color:#91c7ff}.starlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.star{background:#0b172a;border:1px solid #263d5a;border-radius:9px;padding:12px}.star b{color:#ffd76b}.back{background:#1b304d;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:8px;cursor:pointer;margin-bottom:16px}.empty{text-align:center;padding:35px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:35px;border-top:1px solid var(--line);margin-top:50px}
-@media(max-width:650px){header{justify-content:center}nav{justify-content:center}.hero{padding:45px 14px}.search button{padding:12px}}
+.logo{font-size:23px;font-weight:900;cursor:pointer;letter-spacing:1px}
+.logo b{color:var(--red)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#d8e6fa;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--blue)}
+.hero{text-align:center;padding:65px 18px 48px;background:linear-gradient(130deg,#142c4caa,#111c30aa)}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;margin:0;font-weight:1000}
+.hero h1 span{color:var(--red)}
+.hero p{color:#c4d5ed;font-size:18px}
+.search{display:flex;max-width:720px;margin:26px auto 0;gap:9px}
+.search input{flex:1;min-width:0;background:#071224;border:1px solid #456486;border-radius:10px;padding:15px;color:white;font-size:16px}
+.search button,.btn{background:var(--blue);border:0;border-radius:9px;padding:13px 18px;color:white;font-weight:bold;cursor:pointer}
+main{max-width:1250px;margin:auto;padding:28px 20px}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.stat,.card,.article,.panel{background:linear-gradient(145deg,var(--panel),#0d1729);border:1px solid var(--line);border-radius:14px}
+.stat{padding:18px}
+.stat strong{font-size:28px;color:var(--blue);display:block}
+.stat span{color:var(--muted);font-size:13px}
+.section{margin:38px 0}
+.section h2{font-size:26px}
+.muted{color:var(--muted)}
+.card{padding:19px;color:white;text-decoration:none;display:block;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:var(--blue);background:var(--panel2)}
+.emoji{font-size:30px}
+.card h3{margin:8px 0 4px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.tag{display:inline-block;background:#203d62;color:#a8d1ff;border-radius:20px;padding:3px 10px;font-size:12px;margin:8px 4px 0 0}
+.article{padding:clamp(18px,4vw,36px);line-height:1.75}
+.article h1{font-size:clamp(29px,5vw,42px);line-height:1.15;margin:12px 0}
+.article h2{color:#83bdff;border-bottom:1px solid var(--line);padding-bottom:7px;margin-top:30px}
+.article h3{color:#dbeaff}
+.article li{margin:7px 0}
+.info{background:#091629;border:1px solid var(--line);padding:16px;border-radius:10px;margin:18px 0}
+.info b{color:#91c7ff}
+.starlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.star{background:#0b172a;border:1px solid #263d5a;border-radius:9px;padding:12px}
+.star b{color:#ffd76b}
+.back{background:#1b304d;color:white;border:1px solid var(--line);padding:10px 15px;border-radius:8px;cursor:pointer;margin-bottom:16px}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:35px;border-top:1px solid var(--line);margin-top:50px}
+@media(max-width:650px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero{padding:45px 14px}
+.search button{padding:12px}
+}
 
+/* GOOGLE LOGIN */
 .login-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#f7f9fc,#eef2f8);color:#202124;font-family:Arial,sans-serif}
 .login-card{width:min(440px,100%);background:#fff;border:1px solid #dadce0;border-radius:22px;padding:38px 32px 30px;text-align:center;box-shadow:0 12px 40px #172b4d18}
 .login-mark{width:64px;height:64px;border-radius:18px;margin:0 auto 20px;display:grid;place-items:center;background:linear-gradient(145deg,#172c4a,#0b1425);color:#fff;font-size:26px;font-weight:900;box-shadow:0 5px 16px #0b142533}
-.login-mark span{color:#ff5264}.login-card h1{font-size:25px;line-height:1.25;margin:0 0 10px;color:#202124}.login-card p{color:#5f6368;font-size:14px;line-height:1.55;margin:0 0 26px}
+.login-mark span{color:#ff5264}
+.login-card h1{font-size:25px;line-height:1.25;margin:0 0 10px;color:#202124}
+.login-card p{color:#5f6368;font-size:14px;line-height:1.55;margin:0 0 26px}
 .google-login{width:100%;height:50px;border:1px solid #dadce0;border-radius:28px;background:#fff;color:#3c4043;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:background .15s,box-shadow .15s}
-.google-login:hover{background:#f8faff;box-shadow:0 1px 3px #0002}.google-login svg{width:19px;height:19px}
+.google-login:hover{background:#f8faff;box-shadow:0 1px 3px #0002}
+.google-login:disabled{opacity:.6;cursor:wait}
+.google-login svg{width:19px;height:19px}
 .login-foot{font-size:12px!important;color:#80868b!important;margin:20px 0 0!important}
 .login-notice{display:none;margin-top:16px;padding:12px;border-radius:10px;background:#fff7e6;border:1px solid #f1d49a;color:#684b10;font-size:13px;line-height:1.5;text-align:left}
-body.login-locked{overflow:hidden}body.login-locked>header,body.login-locked>.hero,body.login-locked>main,body.login-locked>footer{visibility:hidden}
+body.login-locked{overflow:hidden}
+body.login-locked>header,
+body.login-locked>.hero,
+body.login-locked>main,
+body.login-locked>footer{visibility:hidden}
+</style>
+</head>
 
-</style></head>
 <body>
 
+<!-- ANMELDEBEREICH -->
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="login-mark">SM<span>64</span></div>
     <h1>Beim SM64 Wiki anmelden</h1>
     <p>Melde dich mit deinem Google-Konto an, um das Wissensarchiv zu öffnen.</p>
+
     <button class="google-login" id="googleLoginButton" type="button">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.64 5.93c4.46-4.13 7.14-10.2 7.14-17.58z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.87l-7.64-5.93c-2.13 1.43-4.87 2.27-8.27 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.64 5.93c4.46-4.13 7.14-10.2 7.14-17.58z"/>
+        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.87l-7.64-5.93c-2.13 1.43-4.87 2.27-8.27 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
       Mit Google anmelden
     </button>
-    <div class="login-notice" id="loginNotice">Die Google-Anmeldung ist noch nicht verbunden. Für einen echten Login muss zuerst ein Authentifizierungsdienst eingerichtet werden. Auf GitHub Pages allein lässt sich der Inhalt nicht privat schützen.</div>
+
+    <div class="login-notice" id="loginNotice"></div>
     <p class="login-foot">SM64 Wiki · Unabhängiges Fanprojekt</p>
   </div>
 </div>
-<script>
+
+<!-- FIREBASE GOOGLE AUTHENTIFIZIERUNG -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDthzOpfRxyuU-5Lc9UbSdHesGvzytfhHI",
+  authDomain: "sm64-wiki.firebaseapp.com",
+  projectId: "sm64-wiki",
+  storageBucket: "sm64-wiki.firebasestorage.app",
+  messagingSenderId: "434356629087",
+  appId: "1:434356629087:web:bf451da80f28e901b035ea"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+const loginScreen = document.getElementById("loginScreen");
+const loginButton = document.getElementById("googleLoginButton");
+const notice = document.getElementById("loginNotice");
+
 document.body.classList.add("login-locked");
-document.getElementById("googleLoginButton").addEventListener("click",function(){
-  document.getElementById("loginNotice").style.display="block";
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginScreen.style.display = "none";
+    document.body.classList.remove("login-locked");
+  } else {
+    loginScreen.style.display = "flex";
+    document.body.classList.add("login-locked");
+  }
+});
+
+loginButton.addEventListener("click", async () => {
+  loginButton.disabled = true;
+  loginButton.textContent = "Anmeldung läuft ...";
+  notice.style.display = "none";
+
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    console.error("Firebase Login Fehler:", error);
+
+    const messages = {
+      "auth/unauthorized-domain": "Diese Website ist in Firebase noch nicht als autorisierte Domain eingetragen.",
+      "auth/popup-blocked": "Dein Browser hat das Anmeldefenster blockiert. Erlaube Pop-ups für diese Website.",
+      "auth/popup-closed-by-user": "Das Anmeldefenster wurde geschlossen.",
+      "auth/operation-not-allowed": "Google-Anmeldung ist in Firebase nicht aktiviert."
+    };
+
+    notice.textContent =
+      messages[error.code] ||
+      "Anmeldung fehlgeschlagen: " + error.message;
+
+    notice.style.display = "block";
+    loginButton.disabled = false;
+    loginButton.textContent = "Mit Google anmelden";
+  }
 });
 </script>
 
-<header><div class="logo" onclick="home()">SM64 <b>WIKI</b></div><nav>
-<a href="#start">Start</a><a href="#welten">Welten</a><a href="#gegner">Gegner</a><a href="#charaktere">Charaktere</a><a href="#items">Items</a><a href="#mechaniken">Spielwissen</a><a href="#modding">Modding</a>
-</nav></header>
-<section class="hero"><h1>SUPER MARIO <span>64</span></h1><p>Das große deutschsprachige Wissensarchiv zum Nintendo-Klassiker.</p>
-<div class="search"><input id="search" placeholder="Alles durchsuchen: Welt, Gegner, Stern, Item ..." oninput="searchWiki()"><button onclick="searchWiki()">Suchen</button></div></section>
+<header>
+  <div class="logo" onclick="home()">SM64 <b>WIKI</b></div>
+  <nav>
+    <a href="#start">Start</a>
+    <a href="#welten">Welten</a>
+    <a href="#gegner">Gegner</a>
+    <a href="#charaktere">Charaktere</a>
+    <a href="#items">Items</a>
+    <a href="#mechaniken">Spielwissen</a>
+    <a href="#modding">Modding</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>SUPER MARIO <span>64</span></h1>
+  <p>Das große deutschsprachige Wissensarchiv zum Nintendo-Klassiker.</p>
+  <div class="search">
+    <input id="search" placeholder="Alles durchsuchen: Welt, Gegner, Stern, Item ..." oninput="searchWiki()">
+    <button onclick="searchWiki()">Suchen</button>
+  </div>
+</section>
+
 <main id="content"></main>
-<footer><b>SM64 WIKI</b><p>Ein unabhängiges Fanprojekt. Nicht offiziell mit Nintendo verbunden.</p><p>Wissensarchiv · Originalspiel im Mittelpunkt · Mods separat</p></footer>
+
+<footer>
+  <b>SM64 WIKI</b>
+  <p>Ein unabhängiges Fanprojekt. Nicht offiziell mit Nintendo verbunden.</p>
+  <p>Wissensarchiv · Originalspiel im Mittelpunkt · Mods separat</p>
+</footer>
+
 <script>
 const worlds = [
 ["bob-omb-battlefield","Bob-omb Battlefield","🌍","Kurs 1 · Gemälde im Schloss-Erdgeschoss","Eine offene Graslandschaft mit Hügeln, Kanonen, Brücken und dem Berg von König Bob-omb. Die Welt dient als erster großer Einstieg in die 3D-Steuerung. Mario kann verschiedene Wege zum Gipfel nehmen und unterwegs Münzen, Gegner und Geheimnisse entdecken.","König Bob-omb bewacht den Gipfel. Koopa the Quick fordert Mario zu einem Wettrennen heraus. Kettenhund, Bob-ombs und Gumbas prägen das Gebiet.","Big Bob-omb on the Summit|Footrace with Koopa the Quick|Shoot to the Island in the Sky|Find the 8 Red Coins|Mario Wings to the Sky|Behind Chain Chomp's Gate|Bob-omb Buddy's Cannon|Die rote Münzen-Aufgabe verlangt acht rote Münzen. Für den Flugstern braucht Mario die Flügelkappe und nutzt die Kanonen sowie die Flugringe."],
@@ -63,19 +213,20 @@ const worlds = [
 ["big-boos-haunt","Big Boo's Haunt","👻","Kurs 5 · Hinterhof des Schlosses","Ein Spukhaus in einem abgeschlossenen Hof. Das Gebiet besteht aus mehreren Räumen, einem oberen Stockwerk, einem Keller und einem Karussell. Türen, Bücherregale und versteckte Wege führen zu Sternen.","Boos verschwinden, wenn Mario sie direkt ansieht, und werden sichtbar, wenn er sich abwendet. Big Boo ist der zentrale Boss dieser Welt. Im Haus gibt es außerdem gruselige Bücher und weitere Spukgegner.","Go on a Ghost Hunt|Ride Big Boo's Merry-Go-Round|Secret of the Haunted Books|Seek the 8 Red Coins|Big Boo's Balcony|Eye to Eye in the Secret Room|Im Haus sind manche Türen und Räume erst nach dem Besiegen bestimmter Boos zugänglich. Big Boo wird durch wiederholte Sprünge von hinten getroffen."],
 ["hazy-maze-cave","Hazy Maze Cave","⛏️","Kurs 6 · Schloss-Keller","Ein weitläufiges Höhlensystem mit unterirdischem See, giftigem Dunst, Felswänden und einem Bereich mit beweglichen Plattformen. Türen und Aufzüge verbinden mehrere Ebenen. Die Metallkappe ist für einen Teil der Erkundung besonders nützlich.","Dorrie, ein freundliches Seewesen, hilft Mario beim Erreichen höherer Bereiche. In der Höhle gibt es außerdem Felsbrocken, Spinnen und weitere Höhlengegner.","Swimming Beast in the Cavern|Elevate for 8 Red Coins|Metal-Head Mario Can Move!|Navigating the Toxic Maze|A-Maze-ing Emergency Exit|Watch for Rolling Rocks|Der giftige Dunst zehrt an Marios Gesundheit. Suche nach Türen und Aufzügen, statt dich in Sackgassen festzufahren."],
 ["lethal-lava-land","Lethal Lava Land","🌋","Kurs 7 · Schloss-Keller","Eine vulkanische Arena mit Lava, schmalen Plattformen, Feuerstrahlen und beweglichen Inseln. Viele Wege führen über gefährliche Flächen. Ein Fehler kann Mario zurück zum Startpunkt schicken.","Feuerbälle, Lava-Blasen und der große Bully sind typische Gefahren. In einer Aufgabe treten mehrere Bullies auf einer Plattform gegeneinander an.","Boil the Big Bully|Bully the Bullies|8-Coin Puzzle with 15 Pieces|Red-Hot Log Rolling|Hot-Foot-It into the Volcano|Elevator Tour in the Volcano|Mario Must Not Touch the Lava|Beobachte Plattformen, bevor du springst. Im Vulkan gibt es einen eigenen Innenbereich mit zusätzlichen Hindernissen."],
-["shifting-sand-land","Shifting Sand Land","🏜️","Kurs 8 · Schloss-Keller","Eine Wüste mit Pyramide, Treibsand, Säulen, fliegenden Teppichen und einem großen Skelett-Koopa. Der Treibsand kann Mario verlangsamen oder verschlucken. In der Pyramide wartet ein eigener Parcours.","Kleopatra (Klepto), der fliegende Geier, stiehlt Marios Mütze. Außerdem gibt es Pokeys, Shy Guys und den Boss Kleopatra? Der Boss der Pyramide ist der Ancient Pyramid's eye; die vier Säulen öffnen den Zugang zum Innenraum.","In the Talons of the Big Bird|Shining Atop the Pyramid|Inside the Ancient Pyramid|Stand Tall on the Four Pillars|Free Flying for 8 Red Coins|Pyramid Puzzle|Achtung: Die vier Säulen rund um die Pyramide sind wichtig. Wenn Mario auf alle gelangt, öffnet sich der Zugang zum Inneren."],
+["shifting-sand-land","Shifting Sand Land","🏜️","Kurs 8 · Schloss-Keller","Eine Wüste mit Pyramide, Treibsand, Säulen, fliegenden Teppichen und einem großen Skelett-Koopa. Der Treibsand kann Mario verlangsamen oder verschlucken. In der Pyramide wartet ein eigener Parcours.","Klepto, der fliegende Geier, stiehlt Marios Mütze. Außerdem gibt es Pokeys, Shy Guys und weitere Gegner. Der Boss der Pyramide ist das Auge der Ancient Pyramid.","In the Talons of the Big Bird|Shining Atop the Pyramid|Inside the Ancient Pyramid|Stand Tall on the Four Pillars|Free Flying for 8 Red Coins|Pyramid Puzzle|Achtung: Die vier Säulen rund um die Pyramide sind wichtig. Wenn Mario auf alle gelangt, öffnet sich der Zugang zum Inneren."],
 ["dire-dire-docks","Dire, Dire Docks","🚢","Kurs 9 · Schloss-Keller","Ein tiefer Unterwasserbereich mit Hafenanlagen, Tunneln und Bowsers U-Boot. Der Zugang zur Welt und der weitere Fortschritt hängen mit den Sternen im Schloss zusammen. Schwimmen und Luftmanagement sind zentral.","Unagi und andere Unterwassergefahren können Mario den Weg erschweren. Im späteren Bereich steht Bowsers U-Boot, das nach dem Fortschritt im Level verschwindet.","Board Bowser's Sub|Chests in the Current|Pole-Jumping for Red Coins|Through the Jet Stream|The Manta Ray's Reward|Collect the Caps...|Nutze Luftblasen und achte auf Marios Luftanzeige. Die Strömung kann Mario mitziehen; plane Bewegungen entsprechend."],
 ["snowmans-land","Snowman's Land","⛄","Kurs 10 · Schloss-Keller","Eine große Schneefläche mit einem riesigen Schneemann, Eislaufbereichen, einer Hütte und schmalen Wegen. Kälte und rutschige Oberflächen bestimmen die Bewegung. Manche Wege sind durch den Schneemann selbst gefährlich.","Der große Schneemann pustet starken Wind. Eisgegner und Schneemänner bewachen Teile der Landschaft. Ein Eis-Pinguin und weitere Gegner tauchen in der Welt auf.","Snowman's Big Head|Chill with the Bully|In the Deep Freeze|Whirl from the Freezing Pond|Shell Shreddin' for 8 Red Coins|Into the Igloo|Der Wind des Schneemanns kann Mario von schmalen Wegen stoßen. Eine Muschel hilft beim schnellen Gleiten über Eis und Wasser."],
 ["wet-dry-world","Wet-Dry World","💧","Kurs 11 · Schloss-Keller","Eine vertikale Stadt mit Kanälen, Plattformen und Wasserbecken. Die Höhe, aus der Mario das Bild betritt, beeinflusst den Wasserstand. Schalter verändern den Wasserpegel zusätzlich. Dadurch entstehen unterschiedliche Wege.","In der Stadt gibt es unter anderem Hechte, Skeeter und weitere Gegner. Viele Sterne liegen auf Plattformen, die erst bei passendem Wasserstand erreichbar sind.","Shocking Arrow Lifts!|Top o' the Town|Secrets in the Shallows & Sky|Express Elevator—Hurry Up!|Go to Town for Red Coins|Quick Race Through Downtown!|Achte beim Betreten des Gemäldes auf die Eintrittshöhe. Ein höherer Einstieg bedeutet einen höheren Wasserstand."],
 ["tall-tall-mountain","Tall, Tall Mountain","⛰️","Kurs 12 · Schloss-Obergeschoss","Ein sehr hoher Berg mit Pilzen, schmalen Pfaden, Wasserfall, Höhlen und einer Rutsche. Viele Wege führen in die Höhe, einige Plattformen sind klein und erfordern präzise Sprünge.","Am Berg leben Affen, Gumbas und Piranha-Pflanzen. Ein Affe kann Marios Mütze stehlen oder einen besonderen Weg öffnen.","Scale the Mountain|Mystery of the Monkey Cage|Scary 'Shrooms, Red Coins|Mysterious Mountainside|Breathtaking View from Bridge|Blast to the Lonely Mushroom|Der Affe kann nach dem Einfangen eine Käfigöffnung auslösen. Die versteckte Rutsche liegt in einer Bergwand."],
 ["tiny-huge-island","Tiny-Huge Island","🏝️","Kurs 13 · Schloss-Obergeschoss","Eine Insel, die in zwei Größenvarianten existiert. Mario wechselt zwischen winziger und riesiger Form, indem er unterschiedliche Gemälde betritt. Gegner und Hindernisse verändern dadurch ihre Größe und Wirkung.","Riesige und winzige Gumbas, Koopa Troopas und ein Wiggler gehören zu den Bewohnern. Der Wiggler lebt im Berg und reagiert auf Wasser im Inneren.","Pluck the Piranha Flower|The Tip Top of the Huge Island|Rematch with Koopa the Quick|Five Itty Bitty Secrets|Wiggler's Red Coins|Make Wiggler Squirm|Wähle die Inselgröße passend zur Aufgabe. Der Wiggler befindet sich im Inneren des Berges; Wasser gelangt durch ein Loch oben hinein."],
 ["tick-tock-clock","Tick Tock Clock","🕒","Kurs 14 · Schloss-Obergeschoss","Eine riesige Uhr im Inneren eines Turms. Zahnräder, Zeiger, Pendel und Plattformen bilden einen beweglichen Hindernisparcours. Der Zustand der Mechanismen hängt davon ab, wann Mario in das Zifferblatt springt.","Hier gibt es weniger klassische Gegner; die beweglichen Maschinen und Absturzgefahr sind die größten Hindernisse.","Roll into the Cage|The Pit and the Pendulums|Get a Hand|Stomp on the Thwomp|Timed Jumps on Moving Bars|Stop Time for Red Coins|Je nach Minutenstand beim Betreten bewegen sich die Uhrmechanismen unterschiedlich: stehen, langsam, schnell oder zufällig."],
-["rainbow-ride","Rainbow Ride","🌈","Kurs 15 · Schloss-Obergeschoss","Eine Himmelswelt mit schwebenden Plattformen, fliegenden Teppichen, Regenbogenwegen und hohen Türmen. Viele Strecken sind lang und bieten wenig sichere Standflächen. Geduld und gutes Timing sind wichtig.","Die Welt setzt vor allem auf Plattformmechaniken. Feuer und bewegliche Hindernisse machen einige Wege gefährlich. Am Ende warten hohe Türme und ein Labyrinth aus Plattformen."," Cruiser Crossing the Rainbow|The Big House in the Sky|Coins Amassed in a Maze|Swingin' in the Breeze|Tricky Triangles!|Somewhere Over the Rainbow|Die fliegenden Teppiche folgen festen Routen. Bleib möglichst mittig stehen und springe erst auf sichere Plattformen." ]
+["rainbow-ride","Rainbow Ride","🌈","Kurs 15 · Schloss-Obergeschoss","Eine Himmelswelt mit schwebenden Plattformen, fliegenden Teppichen, Regenbogenwegen und hohen Türmen. Viele Strecken sind lang und bieten wenig sichere Standflächen. Geduld und gutes Timing sind wichtig.","Die Welt setzt vor allem auf Plattformmechaniken. Feuer und bewegliche Hindernisse machen einige Wege gefährlich. Am Ende warten hohe Türme und ein Labyrinth aus Plattformen.","Cruiser Crossing the Rainbow|The Big House in the Sky|Coins Amassed in a Maze|Swingin' in the Breeze|Tricky Triangles!|Somewhere Over the Rainbow|Die fliegenden Teppiche folgen festen Routen. Bleib möglichst mittig stehen und springe erst auf sichere Plattformen."]
 ];
+
 const enemies = [
 ["goomba","Gumba","🍄","Kleiner pilzförmiger Standardgegner.","Gumbas laufen meist auf Mario zu. Ein Sprung oder ein anderer Angriff kann sie besiegen. Sie tauchen in mehreren Kursen auf."],
 ["bob-omb","Bob-omb","💣","Ein laufender Bombengegner.","Schwarze Bob-ombs laufen auf Mario zu und explodieren nach einer Weile. Freundliche Bob-omb-Kumpel helfen Mario, indem sie Kanonen aktivieren."],
-["koopa-troopa","Koopa Troopa","🐢","Schildkrötengegner mit Panzer.","Mario kann einen Koopa besiegen und seinen Panzer zum schnellen Gleiten verwenden. Koopa the Quick ist ein besonderer Renngegner."],
+["koopa-troopa","Koopa Troopa","🐢","Schildkrötengegner mit Schildkrötenpanzer.","Mario kann einen Koopa besiegen und seinen Panzer zum schnellen Gleiten verwenden. Koopa the Quick ist ein besonderer Renngegner."],
 ["boo","Boo","👻","Ein Geist, der auf Marios Blick reagiert.","Boos werden unsichtbar, wenn Mario sie direkt ansieht. Wendet er sich ab, nähern sie sich. Ein Sprung von hinten kann sie treffen."],
 ["whomp","Whomp","🪨","Ein großer, flacher Steinwächter.","Whomps versuchen, Mario mit einem Sturzangriff zu treffen. Wenn sie flach liegen, ist ihre Rückseite verwundbar."],
 ["king-bob-omb","König Bob-omb","👑","Boss auf dem Gipfel von Bob-omb Battlefield.","Mario muss den König von hinten greifen und werfen. Direkte Sprünge auf seinen Kopf sind nicht der richtige Weg."],
@@ -92,6 +243,7 @@ const enemies = [
 ["skeeter","Skeeter","🦟","Wasserläufer in Wet-Dry World.","Skeeter bewegt sich über Wasser und kann Mario angreifen. Beobachte seine Laufwege."],
 ["wiggler","Wiggler","🐛","Großer Raupengegner in Tiny-Huge Island.","Wiggler lebt im Berg. Nachdem Wasser in sein Zuhause gelangt, wird er wütend und fordert Mario heraus."]
 ];
+
 const characters = [
 ["mario","Mario","🍄","Spielbarer Hauptcharakter.","Mario wird von Prinzessin Peach ins Schloss eingeladen. Als Bowser das Schloss und seine Power-Sterne übernimmt, reist Mario durch Gemälde in verschiedene Welten. Er läuft, springt, schwimmt, klettert und nutzt drei besondere Kappen."],
 ["peach","Prinzessin Peach","👑","Prinzessin des Pilzkönigreichs.","Peach lädt Mario in ihr Schloss ein. Bowser hält sie im Schloss gefangen. Ihre Nachricht und ihr Kuchen bilden den Rahmen der Geschichte."],
@@ -99,6 +251,7 @@ const characters = [
 ["yoshi","Yoshi","🦖","Bonusfigur auf dem Schlossdach.","Nach dem Sammeln aller 120 Power-Sterne kann Mario das Dach des Schlosses erreichen und Yoshi treffen. Yoshi gibt Mario eine Nachricht und zusätzliche Leben."],
 ["toad","Toad","🍄","Schlossbewohner und Hinweisgeber.","Mehrere Toads stehen im Schloss. Sie geben Mario Hinweise und in bestimmten Fällen Power-Sterne."]
 ];
+
 const items = [
 ["power-star","Power-Stern","⭐","Zentrales Sammelobjekt.","Im Originalspiel gibt es 120 Power-Sterne. Viele erhält Mario durch Aufgaben in den 15 Hauptkursen; weitere liegen als Geheimsterne im Schloss. Sterne öffnen nach und nach neue Bereiche."],
 ["coin","Münze","🟡","Sammelobjekt für Gesundheit und Leben.","Gelbe Münzen füllen Marios Gesundheitsanzeige teilweise auf. 100 Münzen in einem Kurs bringen einen zusätzlichen Power-Stern. Blaue Münzen zählen mehr als gelbe, rote Münzen sind Teil spezieller Aufgaben."],
@@ -110,6 +263,7 @@ const items = [
 ["1-up","Extra-Leben","🍄","Gibt Mario ein zusätzliches Leben.","Extra-Leben können als grüne Pilze gefunden werden. Manche erscheinen an versteckten oder schwer erreichbaren Stellen."],
 ["koopa-shell","Koopa-Panzer","🐢","Schnelles Fortbewegungsmittel.","Mario kann auf bestimmten Panzern surfen und damit über Wasser oder gefährliche Flächen gleiten. Die Kontrolle ist schneller und weniger präzise."]
 ];
+
 const mechanics = [
 ["controls","Steuerung und Bewegungen","🎮","Grundlagen der Bewegung.","Mario kann gehen, laufen, schleichen, springen, doppelt und dreifach springen, einen Weitsprung ausführen, rückwärts springen, Wandsprünge machen, kriechen, klettern und schwimmen. Die Kombination aus Anlauf, Richtung und Sprungknopf bestimmt viele Bewegungen."],
 ["camera","Kamera","📷","Kamerasystem des Spiels.","Die Kamera wird durch Lakitu dargestellt. Sie kann Mario verfolgen oder in festen Positionen stehen. Mit den Kameratasten lässt sich der Blickwinkel anpassen. In engen Räumen ist die Kamera ein wichtiger Teil der Herausforderung."],
@@ -118,29 +272,162 @@ const mechanics = [
 ["cap-switches","Schalterpaläste","🔘","Geheime Bereiche für die drei Kappen.","Die Schalterpaläste schalten dauerhaft die Flügel-, Metall- und Unsichtbarkeitskappen frei. Die dazugehörigen geheimen Kurse werden über versteckte Zugänge erreicht."],
 ["star-count","Die 120 Sterne","🌟","Gesamtziel des Originalspiels.","Die 120 Sterne setzen sich aus Sternen der Hauptkurse und geheimen Schloss-Sternen zusammen. Sie öffnen Bereiche und ermöglichen schließlich den Zugang zum Schlossdach."]
 ];
+
 const extras = [
 ["mods","SM64-Modding","🛠️","Fan-Modifikationen und Erweiterungen.","Mods können neue Level, Figuren, Spielmodi, Grafiken und Funktionen hinzufügen. Dieser Bereich behandelt Fan-Projekte getrennt vom originalen Nintendo-Spiel."],
 ["versions","Versionen und Portierungen","💻","Unterschiedliche Veröffentlichungen und Plattformen.","Super Mario 64 erschien ursprünglich für Nintendo 64. Spätere offizielle Veröffentlichungen und Fan-Portierungen können sich bei Steuerung, Darstellung und technischen Details unterscheiden."]
 ];
+
 let articles=[];
-function add(id,name,cat,icon,desc,body,extra={}){articles.push({id,name,cat,icon,desc,body,...extra})}
-worlds.forEach(w=>{let [id,name,icon,facts,body,enemiesText,starText]=w;add(id,name,"Welten",icon,body,{unused:0}.unused||body,{facts,enemies:enemiesText,stars:starText.split("|")})});
+
+function add(id,name,cat,icon,desc,body,extra={}){
+  articles.push({id,name,cat,icon,desc,body,...extra});
+}
+
+worlds.forEach(w=>{
+  let [id,name,icon,facts,body,enemiesText,starText]=w;
+  add(id,name,"Welten",icon,body,body,{
+    facts,
+    enemies:enemiesText,
+    stars:starText.split("|")
+  });
+});
+
 enemies.forEach(x=>add(x[0],x[1],"Gegner",x[2],x[3],x[4]));
 characters.forEach(x=>add(x[0],x[1],"Charaktere",x[2],x[3],x[4]));
 items.forEach(x=>add(x[0],x[1],"Items",x[2],x[3],x[4]));
 mechanics.forEach(x=>add(x[0],x[1],"Spielwissen",x[2],x[3],x[4]));
 extras.forEach(x=>add(x[0],x[1],"Modding",x[2],x[3],x[4]));
-function card(a){return `<a class="card" href="#artikel/${a.id}"><div class="emoji">${a.icon}</div><h3>${a.name}</h3><p>${a.desc}</p><span class="tag">${a.cat}</span></a>`}
-function category(cat,desc){let list=articles.filter(a=>a.cat===cat);return `<section class="section"><h2>${({Welten:"🌍",Gegner:"👾",Charaktere:"🍄",Items:"🎒",Spielwissen:"📘",Modding:"🛠️"})[cat]||"📚"} ${cat}</h2><p class="muted">${desc}</p><div class="grid">${list.map(card).join("")}</div></section>`}
+
+function card(a){
+  return `<a class="card" href="#artikel/${a.id}">
+    <div class="emoji">${a.icon}</div>
+    <h3>${a.name}</h3>
+    <p>${a.desc}</p>
+    <span class="tag">${a.cat}</span>
+  </a>`;
+}
+
+function category(cat,desc){
+  let list=articles.filter(a=>a.cat===cat);
+  return `<section class="section">
+    <h2>${({Welten:"🌍",Gegner:"👾",Charaktere:"🍄",Items:"🎒",Spielwissen:"📘",Modding:"🛠️"})[cat]||"📚"} ${cat}</h2>
+    <p class="muted">${desc}</p>
+    <div class="grid">${list.map(card).join("")}</div>
+  </section>`;
+}
+
 function articlePage(a){
-let html=`<button class="back" onclick="home()">← Zurück zur Übersicht</button><article class="article"><span class="tag">${a.cat}</span><h1>${a.icon} ${a.name}</h1><p class="muted">${a.desc}</p><div class="info"><b>Wissensartikel</b><br>${a.facts||"Eintrag im SM64-Wissensarchiv."}</div><h2>Beschreibung</h2><p>${a.body}</p>`;
-if(a.cat==="Welten"){html+=`<h2>Aufgaben und Power-Sterne</h2><div class="starlist">${a.stars.map((s,i)=>`<div class="star"><b>⭐ ${i+1}.</b><br>${s}</div>`).join("")}</div><h2>Gegner und Bewohner</h2><p>${a.enemies}</p><h2>Tipps und Besonderheiten</h2><p>${a.stars[6]}</p><h2>Erkundung</h2><p>Erkunde die Umgebung systematisch: Prüfe erhöhte Wege, Höhlen, Plattformen und auffällige Objekte. Viele Sterne werden durch eine konkrete Aufgabe ausgelöst; andere erfordern das Sammeln von Münzen oder das Erreichen eines versteckten Ortes.</p>`}
-else{html+=`<h2>Wichtige Informationen</h2><p>${a.body}</p><h2>Vorkommen und Bedeutung</h2><p>${a.cat==="Gegner"?"Das Verhalten dieses Gegners hängt vom jeweiligen Level ab. Beobachte seine Bewegungen und wähle einen passenden Zeitpunkt für einen Sprung oder Angriff.":a.cat==="Items"?"Gegenstände unterstützen Mario beim Erkunden, Überwinden von Hindernissen oder Sammeln von Sternen. Manche sind nur in bestimmten Kursen verfügbar.":a.cat==="Charaktere"?"Die Figur gehört zur Handlung oder zu den Begegnungen im Schloss und in den Kursen.": "Diese Information gehört zu den grundlegenden Systemen und Besonderheiten von Super Mario 64."}</p><h2>Zusammenhang mit dem Spiel</h2><p>Der Eintrag ist Teil des größeren Spielsystems: Er steht mit den Kursen, den Power-Sternen und Marios Fortschritt im Schloss in Verbindung.</p>`}
-html+=`<p class="muted">SM64 Wiki · Unabhängiges Fan-Wissensarchiv</p></article>`;return html}
-function home(){location.hash="start"}
-function render(){let hash=decodeURIComponent(location.hash.slice(1)||"start"),c=document.getElementById("content");if(hash.startsWith("artikel/")){let a=articles.find(x=>x.id===hash.slice(8));c.innerHTML=a?articlePage(a):"<div class='empty'>Artikel nicht gefunden.</div>";window.scrollTo(0,0);return}
-let cats={welten:"Welten",gegner:"Gegner",charaktere:"Charaktere",items:"Items",mechaniken:"Spielwissen",modding:"Modding"};if(cats[hash]){let cat=cats[hash];c.innerHTML=`<button class="back" onclick="home()">← Startseite</button><h2>${cat}</h2><div class="grid">${articles.filter(a=>a.cat===cat).map(card).join("")}</div>`;return}
-c.innerHTML=`<section class="stats"><div class="stat"><strong>${articles.length}</strong><span>Wissensartikel im Archiv</span></div><div class="stat"><strong>15</strong><span>Hauptkurse mit Sternaufgaben</span></div><div class="stat"><strong>120</strong><span>Power-Sterne im Originalspiel</span></div><div class="stat"><strong>6</strong><span>Wissensbereiche</span></div></section><section class="section"><h2>Willkommen im SM64-Archiv</h2><p class="muted">Hier findest du Informationen zu den 15 Hauptkursen, ihren Aufgaben, Gegnern, Figuren, Gegenständen und den wichtigsten Spielmechaniken. Nutze die Suche, um das gesamte Archiv zu durchsuchen.</p></section>${category("Welten","Alle 15 Hauptkurse – mit Aufgaben, Sternen, Gegnern und Besonderheiten.")}${category("Gegner","Kreaturen, Bossgegner und besondere Bewohner.")}${category("Charaktere","Die wichtigsten Figuren aus dem Spiel.")}${category("Items","Münzen, Power-ups und Sammelobjekte.")}${category("Spielwissen","Steuerung, Kamera, Schloss und Spielsysteme.")}${category("Modding","Fan-Modifikationen und technische Erweiterungen – getrennt vom Originalspiel.")}`}
-function searchWiki(){let q=document.getElementById("search").value.trim().toLowerCase(),c=document.getElementById("content");if(!q){render();return}let found=articles.filter(a=>(a.name+" "+a.cat+" "+a.desc+" "+a.body+" "+(a.stars||[]).join(" ")+" "+(a.enemies||"")).toLowerCase().includes(q));c.innerHTML=`<h2>🔎 Suchergebnisse</h2><p class="muted">${found.length} Treffer im Archiv für „${q}“</p>${found.length?`<div class="grid">${found.map(card).join("")}</div>`:"<div class='empty'>Keine Treffer gefunden. Versuche einen anderen Begriff.</div>"}`}
-window.addEventListener("hashchange",render);render();
-</script></body></html>
+  let html=`<button class="back" onclick="home()">← Zurück zur Übersicht</button>
+  <article class="article">
+    <span class="tag">${a.cat}</span>
+    <h1>${a.icon} ${a.name}</h1>
+    <p class="muted">${a.desc}</p>
+    <div class="info"><b>Wissensartikel</b><br>${a.facts||"Eintrag im SM64-Wissensarchiv."}</div>
+    <h2>Beschreibung</h2>
+    <p>${a.body}</p>`;
+
+  if(a.cat==="Welten"){
+    html+=`<h2>Aufgaben und Power-Sterne</h2>
+    <div class="starlist">${a.stars.map((s,i)=>`<div class="star"><b>⭐ ${i+1}.</b><br>${s}</div>`).join("")}</div>
+    <h2>Gegner und Bewohner</h2>
+    <p>${a.enemies}</p>
+    <h2>Tipps und Besonderheiten</h2>
+    <p>${a.stars[6]}</p>
+    <h2>Erkundung</h2>
+    <p>Erkunde die Umgebung systematisch: Prüfe erhöhte Wege, Höhlen, Plattformen und auffällige Objekte. Viele Sterne werden durch eine konkrete Aufgabe ausgelöst; andere erfordern das Sammeln von Münzen oder das Erreichen eines versteckten Ortes.</p>`;
+  } else {
+    html+=`<h2>Wichtige Informationen</h2>
+    <p>${a.body}</p>
+    <h2>Vorkommen und Bedeutung</h2>
+    <p>${a.cat==="Gegner"?"Das Verhalten dieses Gegners hängt vom jeweiligen Level ab. Beobachte seine Bewegungen und wähle einen passenden Zeitpunkt für einen Sprung oder Angriff.":a.cat==="Items"?"Gegenstände unterstützen Mario beim Erkunden, Überwinden von Hindernissen oder Sammeln von Sternen. Manche sind nur in bestimmten Kursen verfügbar.":a.cat==="Charaktere"?"Die Figur gehört zur Handlung oder zu den Begegnungen im Schloss und in den Kursen.":"Diese Information gehört zu den grundlegenden Systemen und Besonderheiten von Super Mario 64."}</p>
+    <h2>Zusammenhang mit dem Spiel</h2>
+    <p>Der Eintrag ist Teil des größeren Spielsystems: Er steht mit den Kursen, den Power-Sternen und Marios Fortschritt im Schloss in Verbindung.</p>`;
+  }
+
+  html+=`<p class="muted">SM64 Wiki · Unabhängiges Fan-Wissensarchiv</p></article>`;
+  return html;
+}
+
+function home(){
+  location.hash="start";
+}
+
+function render(){
+  let hash=decodeURIComponent(location.hash.slice(1)||"start");
+  let c=document.getElementById("content");
+
+  if(hash.startsWith("artikel/")){
+    let a=articles.find(x=>x.id===hash.slice(8));
+    c.innerHTML=a?articlePage(a):"<div class='empty'>Artikel nicht gefunden.</div>";
+    window.scrollTo(0,0);
+    return;
+  }
+
+  let cats={
+    welten:"Welten",
+    gegner:"Gegner",
+    charaktere:"Charaktere",
+    items:"Items",
+    mechaniken:"Spielwissen",
+    modding:"Modding"
+  };
+
+  if(cats[hash]){
+    let cat=cats[hash];
+    c.innerHTML=`<button class="back" onclick="home()">← Startseite</button>
+    <h2>${cat}</h2>
+    <div class="grid">${articles.filter(a=>a.cat===cat).map(card).join("")}</div>`;
+    return;
+  }
+
+  c.innerHTML=`
+  <section class="stats">
+    <div class="stat"><strong>${articles.length}</strong><span>Wissensartikel im Archiv</span></div>
+    <div class="stat"><strong>15</strong><span>Hauptkurse mit Sternaufgaben</span></div>
+    <div class="stat"><strong>120</strong><span>Power-Sterne im Originalspiel</span></div>
+    <div class="stat"><strong>6</strong><span>Wissensbereiche</span></div>
+  </section>
+
+  <section class="section">
+    <h2>Willkommen im SM64-Archiv</h2>
+    <p class="muted">Hier findest du Informationen zu den 15 Hauptkursen, ihren Aufgaben, Gegnern, Figuren, Gegenständen und den wichtigsten Spielmechaniken. Nutze die Suche, um das gesamte Archiv zu durchsuchen.</p>
+  </section>
+
+  ${category("Welten","Alle 15 Hauptkurse – mit Aufgaben, Sternen, Gegnern und Besonderheiten.")}
+  ${category("Gegner","Kreaturen, Bossgegner und besondere Bewohner.")}
+  ${category("Charaktere","Die wichtigsten Figuren aus dem Spiel.")}
+  ${category("Items","Münzen, Power-ups und Sammelobjekte.")}
+  ${category("Spielwissen","Steuerung, Kamera, Schloss und Spielsysteme.")}
+  ${category("Modding","Fan-Modifikationen und technische Erweiterungen – getrennt vom Originalspiel.")}
+  `;
+}
+
+function searchWiki(){
+  let q=document.getElementById("search").value.trim().toLowerCase();
+  let c=document.getElementById("content");
+
+  if(!q){
+    render();
+    return;
+  }
+
+  let found=articles.filter(a=>
+    (a.name+" "+a.cat+" "+a.desc+" "+a.body+" "+(a.stars||[]).join(" ")+" "+(a.enemies||""))
+    .toLowerCase().includes(q)
+  );
+
+  c.innerHTML=`<h2>🔎 Suchergebnisse</h2>
+  <p class="muted">${found.length} Treffer im Archiv für „${q}“</p>
+  ${found.length
+    ? `<div class="grid">${found.map(card).join("")}</div>`
+    : "<div class='empty'>Keine Treffer gefunden. Versuche einen anderen Begriff.</div>"
+  }`;
+}
+
+window.addEventListener("hashchange",render);
+render();
+</script>
+
+</body>
+</html>
