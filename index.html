@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -75,6 +76,24 @@ body.login-locked>header,
 body.login-locked>.hero,
 body.login-locked>main,
 body.login-locked>footer{visibility:hidden}
+
+/* ABMELDE-BUTTON */
+.logout-button{
+  position:fixed;
+  top:85px;
+  right:20px;
+  z-index:20;
+  background:#e34858;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 14px #0005;
+}
+.logout-button:hover{background:#c93243}
+.logout-button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 
@@ -110,6 +129,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -134,15 +154,24 @@ const loginScreen = document.getElementById("loginScreen");
 const loginButton = document.getElementById("googleLoginButton");
 const notice = document.getElementById("loginNotice");
 
+const logoutButton = document.createElement("button");
+logoutButton.id = "logoutButton";
+logoutButton.className = "logout-button";
+logoutButton.textContent = "Abmelden";
+logoutButton.style.display = "none";
+document.body.appendChild(logoutButton);
+
 document.body.classList.add("login-locked");
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
     loginScreen.style.display = "none";
     document.body.classList.remove("login-locked");
+    logoutButton.style.display = "block";
   } else {
     loginScreen.style.display = "flex";
     document.body.classList.add("login-locked");
+    logoutButton.style.display = "none";
   }
 });
 
@@ -168,8 +197,31 @@ loginButton.addEventListener("click", async () => {
       "Anmeldung fehlgeschlagen: " + error.message;
 
     notice.style.display = "block";
+  } finally {
     loginButton.disabled = false;
-    loginButton.textContent = "Mit Google anmelden";
+    loginButton.innerHTML = `
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.64 5.93c4.46-4.13 7.14-10.2 7.14-17.58z"/>
+        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.87l-7.64-5.93c-2.13 1.43-4.87 2.27-8.27 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Mit Google anmelden`;
+  }
+});
+
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+  logoutButton.textContent = "Abmeldung läuft ...";
+
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Firebase Logout Fehler:", error);
+    alert("Abmelden fehlgeschlagen: " + error.message);
+  } finally {
+    logoutButton.disabled = false;
+    logoutButton.textContent = "Abmelden";
   }
 });
 </script>
